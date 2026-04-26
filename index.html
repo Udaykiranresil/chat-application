@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chat App — Sign In</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap"
+    rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Background -->
+  <div class="bg-wrap">
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+    <div class="orb orb3"></div>
+    <div class="grid"></div>
+  </div>
+  <div class="grain"></div>
+
+  <!-- Page -->
+  <div class="page">
+    <div class="card">
+
+      <!-- Logo -->
+      <div class="logo">
+        <div class="logo-gem">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" fill="white" fill-opacity="0.95" />
+          </svg>
+        </div>
+        <span class="logo-name">Chat App</span>
+        <span class="logo-badge">Secure</span>
+      </div>
+
+      <!-- Progress -->
+      <div class="progress">
+        <div class="pdot active" id="dot1" style="width:48px"></div>
+        <div class="pdot" id="dot2" style="width:24px"></div>
+      </div>
+
+      <!-- ══ STEP 1: Email ══ -->
+      <div class="step active" id="step-email">
+        <h1 class="heading">Welcome back 👋</h1>
+        <p class="sub">Enter your email and we'll send a one-time code to verify your identity.</p>
+
+        <label class="field-label">Email address</label>
+        <div class="field-wrap">
+          <span class="field-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <rect x="2" y="4" width="20" height="16" rx="2" />
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+            </svg>
+          </span>
+          <input type="email" id="email-input" class="field" placeholder="you@gmail.com" autocomplete="email">
+        </div>
+
+        <div class="divider">
+          <div class="div-line"></div>
+          <span class="div-text">Verification via email OTP</span>
+          <div class="div-line"></div>
+        </div>
+
+        <button class="btn-primary" id="send-btn" onclick="sendOTP()">
+          <div class="btn-inner">
+            <div class="btn-spinner"></div>
+            <span class="btn-label">Send verification code</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2">
+              <path d="m22 2-7 20-4-9-9-4z" />
+              <path d="M22 2 11 13" />
+            </svg>
+          </div>
+        </button>
+        <div class="status" id="send-status"></div>
+
+        <!-- Trust badges -->
+        <div class="trust-row">
+          <div class="trust-item">
+            <div class="trust-icon">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              </svg>
+            </div>
+            <span class="trust-label">End-to-end<br>encrypted</span>
+          </div>
+          <div class="trust-item">
+            <div class="trust-icon">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10" />
+                <path d="M12 8v4l3 3" />
+              </svg>
+            </div>
+            <span class="trust-label">2-min code<br>expiry</span>
+          </div>
+          <div class="trust-item">
+            <div class="trust-icon">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="11" width="18" height="11" rx="2" />
+                <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+              </svg>
+            </div>
+            <span class="trust-label">No password<br>needed</span>
+          </div>
+        </div>
+
+        <p class="footer">
+          By continuing you agree to our <a href="#">Terms</a> &amp; <a href="#">Privacy Policy</a>
+        </p>
+      </div>
+
+      <!-- ══ STEP 2: OTP ══ -->
+      <div class="step" id="step-otp">
+        <h1 class="heading">Check your inbox ✉️</h1>
+        <p class="sub" id="otp-sub">We sent a 6-digit code to <strong>your email</strong>. Enter it below — it
+          auto-verifies when complete.</p>
+
+        <div class="timer-row">
+          <div class="timer-badge">
+            <span class="timer-dot" id="timer-dot"></span>
+            <span id="timer-text">Expires in 2:00</span>
+          </div>
+          <button class="resend-btn" id="resend-btn" disabled onclick="resendOTP()">Resend code</button>
+        </div>
+
+        <div class="otp-row">
+          <input type="text" class="otp-digit" maxlength="1" inputmode="numeric" id="d0">
+          <input type="text" class="otp-digit" maxlength="1" inputmode="numeric" id="d1">
+          <input type="text" class="otp-digit" maxlength="1" inputmode="numeric" id="d2">
+          <input type="text" class="otp-digit" maxlength="1" inputmode="numeric" id="d3">
+          <input type="text" class="otp-digit" maxlength="1" inputmode="numeric" id="d4">
+          <input type="text" class="otp-digit" maxlength="1" inputmode="numeric" id="d5">
+        </div>
+
+        <button class="btn-primary" id="verify-btn" onclick="verifyOTP()">
+          <div class="btn-inner">
+            <div class="btn-spinner"></div>
+            <span class="btn-label">Verify &amp; continue</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5">
+              <path d="M20 6 9 17l-5-5" />
+            </svg>
+          </div>
+        </button>
+        <div class="status" id="verify-status"></div>
+
+        <button class="btn-ghost" onclick="goBack()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="m15 18-6-6 6-6" />
+          </svg>
+          Use a different email
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast">
+    <span class="toast-dot" id="toast-dot"></span>
+    <span id="toast-msg"></span>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
