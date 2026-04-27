@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Username Creating</title>
+    <style>
+        #wronguser, #wrongpass{
+            display: inline;
+            color: red;
+            display: none;
+        }
+        #success{
+            display: inline;
+            color: green;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <h3>Start Creating your username</h3>
+    <form>
+        <input type="text"  id="username" placeholder = "Enter username">
+        <div id = "wronguser">Something went wrong.</div>
+        <br>
+        <br>
+        <input type="password" id="password" placeholder="Enter password">
+        <div id = "wrongpass">Something went wrong</div>
+        <br>
+        <br>
+        <button type="submit" id = "sub">Submit</button>
+        <div id = "success">Successfully submitted.</div>
+    </form>
+    <script>
+        const username = document.getElementById('username')
+        const password = document.getElementById('password')
+        const submit = document.getElementById('sub')
+        submit.addEventListener('click', async() =>{
+            event.preventDefault()
+            const wronguser = document.getElementById('wronguser')
+            const wrongpass = document.getElementById('wrongpass')
+            const user = username.value 
+            const pass = password.value
+            if(user.length == 0){
+                wronguser.style.display = "block"
+                return
+            }
+            else if(pass.length < 8){
+                wrongpass.style.display = "block"
+                return
+            }
+            else{
+                try{
+                const res = await fetch('http://localhost/signupinfo', {
+                    method : 'POST',
+                    headers : {
+                        'ContentType' : 'application/json'
+                    },
+                    body : JSON.stringify({username: username, password: password})
+                })
+                const data = await res.json()
+                if(res.ok){
+                success.style.display = "block"
+                wronguser.style.display = "none"
+                wrongpass.style.display = "none"
+                username.value = ""
+                password.value = ""
+                }
+                else{
+                wronguser.style.display = "block"
+                return
+                }
+            }
+            catch(err){
+                console.log(err)
+            }
+            }
+        })
+    </script>
+</body>
+</html>
